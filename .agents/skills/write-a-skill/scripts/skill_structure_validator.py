@@ -33,13 +33,7 @@ COMFORT_LINES, CEILING_LINES = 200, 500
 ROUTING_BLOCK = "## When to Use This Skill"
 JUSTIFIED = re.compile(r"<!--\s*line-budget-justified:")
 
-STDLIB = {
-    "argparse", "ast", "base64", "collections", "csv", "dataclasses", "datetime", "difflib",
-    "enum", "functools", "glob", "hashlib", "hmac", "io", "ipaddress", "itertools", "json",
-    "logging", "math", "os", "pathlib", "random", "re", "shlex", "shutil", "socket", "sqlite3",
-    "statistics", "string", "subprocess", "sys", "tempfile", "textwrap", "time", "tomllib",
-    "types", "typing", "unittest", "urllib", "uuid", "warnings", "xml", "zipfile", "__future__",
-}
+STDLIB = sys.stdlib_module_names
 
 FENCE_RE = re.compile(r"^([ \t]*)(```+|~~~+)")
 
@@ -62,6 +56,7 @@ def strip_fences(body: str) -> str:
 
 
 def validate_structure(folder: Path, *, advisories: list[str] | None = None) -> list[str]:
+    folder = folder.resolve()
     issues: list[str] = []
     if not folder.is_dir():
         return [f"{folder} is not a directory"]
